@@ -5,5 +5,14 @@ def count_kmers(text: str, k: int) -> dict[str, int]:
     dictionary if k exceeds len(text). The CLI guarantees k >= 1 and A/C/G/T input.
     Reverse complements are counted separately.
     """
-    # TODO: Implement your counting algorithm here. You may add modules in src/.
-    raise NotImplementedError("Implement count_kmers")
+    if k > len(text):
+        return {}
+
+    counts: dict[str, int] = {}
+    for i in range(len(text) - k + 1):
+        kmer = text[i : i + k]
+        counts[kmer] = counts.get(kmer, 0) + 1
+
+    return counts
+
+print(count_kmers("ACGTACGT", 3))
