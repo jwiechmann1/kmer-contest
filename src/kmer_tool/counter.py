@@ -14,5 +14,3 @@ def count_kmers(text: str, k: int) -> dict[str, int]:
         counts[kmer] = counts.get(kmer, 0) + 1
 
     return counts
-
-print(count_kmers("ACGTACGT", 3))
